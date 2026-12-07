@@ -81,10 +81,12 @@ export const Rope = View(ropeHtml, (root, data?: RopeData) => {
 		// Update lines between segments
 		for (let i = 0; i < lineElements.length; i++) {
 			// Connect current segment to next segment
-			lineElements[i].setAttribute('x1', segmentPositions[i].x.toString());
-			lineElements[i].setAttribute('y1', segmentPositions[i].y.toString());
-			lineElements[i].setAttribute('x2', segmentPositions[i + 1].x.toString());
-			lineElements[i].setAttribute('y2', segmentPositions[i + 1].y.toString());
+			if (segmentPositions[i]) {
+				lineElements[i].setAttribute('x1', segmentPositions[i].x.toString());
+				lineElements[i].setAttribute('y1', segmentPositions[i].y.toString());
+				lineElements[i].setAttribute('x2', segmentPositions[i + 1].x.toString());
+				lineElements[i].setAttribute('y2', segmentPositions[i + 1].y.toString());
+			}
 		}
 	}
 

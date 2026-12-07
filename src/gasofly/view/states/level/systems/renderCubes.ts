@@ -1,9 +1,12 @@
 import { createViewLevelSystem } from '../levelViewState';
 
 export default createViewLevelSystem(({ components, data }) => {
-	const cubesView = components.view.cubes!;
-	const cubes = data.cubes!;
+	const cubesView = components.view.cubes;
+	if (!cubesView) return;
+	const cubes = data.cubes;
 	cubesView.updateTransform((i, setPosition) => {
-		setPosition(cubes[i].position.x, cubes[i].position.y, cubes[i].angle);
+		const cube = cubes[i];
+		if (!cube) return;
+		setPosition(cube.position.x, cube.position.y, cube.angle);
 	});
 });

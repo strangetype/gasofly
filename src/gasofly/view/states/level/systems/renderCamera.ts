@@ -3,9 +3,10 @@ import { createViewLevelSystem } from '../levelViewState';
 let currentZoom = 1;
 
 export default createViewLevelSystem(({ components, data }) => {
-	const camera = components.view.screen!;
+	const camera = components.view.screen;
+	const rb = data.ball.RigidBody;
+	if (!camera || !rb) return;
 
-	const rb = data.ball.RigidBody!;
 	const p = rb.position;
 	const speed = rb.speed;
 

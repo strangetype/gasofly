@@ -8,7 +8,8 @@ const startState = createViewState(
 		return entities.animationTicker;
 	},
 	(ents) => {
-		if (ents.data.common.modelState === 'level') return 'ready';
+		if (ents.data.common.modelState === 'level' && ents.data.common.levelHasBuilt)
+			return 'ready';
 		return null;
 	}
 );

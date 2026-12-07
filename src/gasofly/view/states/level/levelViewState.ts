@@ -7,7 +7,10 @@ const levelState = createViewState(
 		return entities.animationTicker;
 	},
 	(ents) => {
-		if (ents.data.common.modelState === 'start') {
+		// Выходим из level, как только модель сигнализирует о завершении уровня,
+		// чтобы на следующем уровне сцена пересоздалась с актуальными данными.
+		// (раньше проверяли 'start', который после первого запуска уже не наступает)
+		if (ents.data.common.modelState === 'result') {
 			return 'end';
 		}
 		return null;

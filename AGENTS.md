@@ -48,7 +48,7 @@ src/
     ├── states/                   # МОДЕЛЬ: start / level / result
     │   ├── gasolfyStateMachine.ts
     │   ├── start/startState.ts
-    │   ├── level/levelState.ts + addLevelSystems.ts + systems/{start,cycle}/*
+    │   ├── level/levelState.ts + addLevelSystems.ts + systems/{start,cycle,end}/*
     │   └── result/*
     ├── types/types.ts
     └── view/                     # ОТРИСОВКА
@@ -110,8 +110,14 @@ SystemsEngine(data, services); // hooks: 'start' | 'cycle' | 'end'
 
 - **Модель** (`src/gasofly/states/`) — физика и игровая логика. Тикер обычно на
   `Matter.Events.on(engine, 'beforeUpdate', update)`. Меняет `commonData.modelState`.
+- В `end`-хуке уровня (`levelEnd`) физический мир разрушается: `Runner.stop`, `Composite.clear`,
+  `Engine.clear`. НЕ сбрасывайте там `isCubeAssembled` — её использует состояние `result`
+  (сброс происходит в `startLevelSystem`).
 - **View** (`src/gasofly/view/states/`) — отрисовка через компоненты. Тикер — `animationTicker`.
-  Реагирует на `commonData.modelState`.
+  Реагирует на `commonData.modelState`. Состояние `level` выходит при `modelState === 'result'`,
+  поэтому на каждом новом уровне сцена пересоздаётся заново (`createLevelView`).
+- **Рендер-системы** view устойчивы к отсутствующим объектам модели: если кубов/сегментов/шарика
+  нет (мир ещё не построен или уже разрушен), кадр просто пропускается.
 
 Связь: `commonData.modelState` (`'start' | 'level' | 'result'`) — общий источник истины.
 

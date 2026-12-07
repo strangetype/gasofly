@@ -36,6 +36,5 @@ export default createLevelSystem((data) => {
 	// Латч: как только куб собран — фиксируем флаг и оповещаем один раз
 	if (isAssembled && !data.isCubeAssembled) {
 		data.isCubeAssembled = true;
-		data.levelState = 'win';
 	}
 });

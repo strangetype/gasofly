@@ -1,9 +1,12 @@
 import { createViewLevelSystem } from '../levelViewState';
 
 export default createViewLevelSystem(({ components, data }) => {
-	const ropeView = components.view.rope!;
+	const ropeView = components.view.rope;
+	if (!ropeView) return;
 	const segments = data.rope.segments;
 	ropeView.updateTransform((i, setPosition) => {
-		setPosition(segments[i].position.x, segments[i].position.y);
+		const segment = segments[i];
+		if (!segment) return;
+		setPosition(segment.position.x, segment.position.y);
 	});
 });
