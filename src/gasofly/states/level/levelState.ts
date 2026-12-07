@@ -1,3 +1,4 @@
+import '../result/addResultSystems';
 import { createState } from '@/gasofly/states/gasolfyStateMachine';
 
 const levelState = createState(
@@ -12,7 +13,7 @@ const levelState = createState(
 		};
 	},
 	(ents) => {
-		if (ents.data.level.levelState === 'win') {
+		if (ents.data.level.isCubeAssembled) {
 			return 'win';
 		}
 		return null;

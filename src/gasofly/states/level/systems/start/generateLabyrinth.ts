@@ -1,8 +1,6 @@
 import { createLevelSystem } from '../../levelState';
 
 export default createLevelSystem((data, { constants, Utils, RandomService, Math }) => {
-	data.levelState = 'active';
-	data.isCubeAssembled = false;
 	// Уровень 0 — всегда заранее заданная схема из констант
 	if (data.level === 0) {
 		// Копируем, чтобы не мутировать константу

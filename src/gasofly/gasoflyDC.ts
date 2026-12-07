@@ -68,6 +68,7 @@ export const createStateMachine = gasoflyDC.create((entities) => {
 								const exitCode = exitCondition(entities);
 								if (exitCode !== null) {
 									clearTicker();
+									console.log('model: exitCode: ', exitCode);
 									resolve(exitCode);
 								}
 							});

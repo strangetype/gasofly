@@ -7,8 +7,8 @@ const levelState = createViewState(
 		return entities.animationTicker;
 	},
 	(ents) => {
-		if (ents.data.level.levelState === 'win') {
-			return 'win';
+		if (ents.data.common.modelState === 'start') {
+			return 'end';
 		}
 		return null;
 	}

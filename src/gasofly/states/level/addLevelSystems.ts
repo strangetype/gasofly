@@ -13,9 +13,10 @@ import checkRopeCatchSystem from './systems/cycle/checkRopeCatchSystem';
 import releaseRopeCatchSystem from './systems/cycle/releaseRopeCatchSystem';
 import updateCubesTargetScheme from './systems/cycle/updateCubesTargetScheme';
 import checkCubeAssembly from './systems/cycle/checkCubeAssembly';
-import finalizeLevelSystem from './systems/end/finalizeLevelSystem';
+import startLevelSystem from './systems/start/startLevelSystem';
 
 // Порядок важен: createBall должен создать тело до createBallRope
+addLevelSystem('start', startLevelSystem);
 addLevelSystem('start', generateLabyrinth);
 addLevelSystem('start', createPhysicsWorld);
 addLevelSystem('start', createLabyrinth);
@@ -33,5 +34,3 @@ addLevelSystem('cycle', releaseRopeCatchSystem);
 
 addLevelSystem('cycle', updateCubesTargetScheme);
 addLevelSystem('cycle', checkCubeAssembly);
-
-addLevelSystem('end', finalizeLevelSystem);

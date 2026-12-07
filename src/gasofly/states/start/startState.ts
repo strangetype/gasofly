@@ -3,19 +3,20 @@ import { createState } from '../gasolfyStateMachine';
 
 const startState = createState(
 	'start',
-	'common',
+	'level',
 	(entities) => {
 		return (callback) => {
 			const int = entities.Timer.interval(() => {
 				callback();
-				entities.data.level.counter++;
+				entities.data.level.common.loading++;
+				console.log('loading: ', entities.data.level.common.loading);
 			}, 16);
 			return () => clearInterval(int);
 		};
 	},
 	(entities) => {
-		if (entities.data.level.counter > 128) {
-			entities.data.common.isReady = true;
+		if (entities.data.level.common.loading > 100) {
+			entities.data.level.common.loading = 0;
 			return 'ready';
 		}
 		return null;

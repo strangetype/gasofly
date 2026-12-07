@@ -1,10 +1,9 @@
 import { LABYRINTH_CELL_TYPE } from '../types/types';
 import Matter from 'matter-js';
+import { commonData } from './commonData';
 
 export interface Data {
-	counter: number;
 	level: number;
-	levelState: 'active' | 'win' | 'lose' | null;
 	score: number;
 	health: number;
 	engine: Matter.Engine | null;
@@ -29,12 +28,11 @@ export interface Data {
 		isExtending: boolean;
 	};
 	controls: { vector: [number, number]; catch: boolean };
+	common: typeof commonData;
 }
 
 export const levelModelData: Data = {
-	counter: 0,
-	level: 150,
-	levelState: null,
+	level: 0,
 	score: 0,
 	health: 100,
 	engine: null,
@@ -48,9 +46,10 @@ export const levelModelData: Data = {
 	labyrinth: [['e']],
 	wallSize: 256,
 	cubeSize: 64,
-	fullCubeSize: 4,
+	fullCubeSize: 2,
 	gravity: { x: 0, y: 1 },
 	ball: { x: 0, y: 0, radius: 64, RigidBody: null, maxPower: 0.03 },
 	rope: { segments: [], constraints: [], targetLength: 0, isActive: false, isExtending: false },
 	controls: { vector: [0, 0], catch: false },
+	common: commonData,
 };

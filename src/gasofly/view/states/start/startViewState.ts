@@ -3,15 +3,12 @@ import { createViewState } from '../gasoflyViewStateMachine';
 
 const startState = createViewState(
 	'start',
-	'common',
+	'level',
 	(entities) => {
 		return entities.animationTicker;
 	},
 	(ents) => {
-		if (ents.data.common.isReady) {
-			ents.data.common.isReady = false;
-			return 'ready';
-		}
+		if (ents.data.common.modelState === 'level') return 'ready';
 		return null;
 	}
 );

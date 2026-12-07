@@ -6,7 +6,7 @@ export default function animationTicker(callback: () => void) {
 		if (_stop) return;
 		h = requestAnimationFrame(render);
 	}
-	render();
+	requestAnimationFrame(render);
 	return () => {
 		cancelAnimationFrame(h);
 		_stop = true;
