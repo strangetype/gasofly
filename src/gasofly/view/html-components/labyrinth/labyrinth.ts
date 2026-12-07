@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import labyrinthHtml from './labyrinth.html?raw';
 import './labyrinth.scss';
 import { LabyrinthStyle } from './labyrinthStyles';
@@ -12,7 +12,7 @@ interface LabyrinthData {
 	style?: LabyrinthStyle; // По умолчанию 'default'
 }
 
-export const Labyrinth = View(labyrinthHtml, (root, data?: LabyrinthData) => {
+export const Labyrinth = HTMLView(labyrinthHtml, (root, data?: LabyrinthData) => {
 	const container = root.querySelector('.labyrinth') as HTMLElement;
 
 	if (!data) {

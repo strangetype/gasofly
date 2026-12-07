@@ -1,8 +1,8 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import tapControlHtml from './tap-control.html?raw';
 import './tap-control.scss';
 
-export const TapControl = View(
+export const TapControl = HTMLView(
 	tapControlHtml,
 	(
 		root,
@@ -53,10 +53,7 @@ export const TapControl = View(
 		const control = root.querySelector('.tap-control') as HTMLElement;
 		if (control) {
 			if ((control as any)._pointerHandler) {
-				control.removeEventListener(
-					'pointerdown',
-					(control as any)._pointerHandler
-				);
+				control.removeEventListener('pointerdown', (control as any)._pointerHandler);
 				delete (control as any)._pointerHandler;
 			}
 			if ((control as any)._keyHandler) {

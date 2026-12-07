@@ -4,7 +4,7 @@ import StateMachine from '@/common/StateMachine';
 import SystemsEngine from '@/common/SystemsEngine';
 import Timer from '../services/timer/Timer';
 import { constants } from '../constants/constants';
-import components from './components/components';
+import components from './webgpu-components/components';
 import modelData from '../data/modelData';
 import animationTicker from './services/animationTicker';
 import * as Utils from '../services/utils';
@@ -73,7 +73,7 @@ export const createViewStateMachine = gasolfyViewDC.create((entities) => {
 							});
 						});
 					},
-					exit: (data, exitCode) => {
+					exit: (_data, exitCode) => {
 						return new Promise((resolve) => {
 							sEngine.end();
 							resolve(exitCode);

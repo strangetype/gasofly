@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import screenHtml from './screen.html?raw';
 import './screen.scss';
 
@@ -8,7 +8,7 @@ function createScreen() {
 	// Общие переменные для mount и unmount
 	let resizeObserver: ResizeObserver | null = null;
 
-	return View(
+	return HTMLView(
 		screenHtml,
 		(root) => {
 			const content = root.querySelector('.screen__content') as HTMLElement;

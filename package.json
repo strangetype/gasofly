@@ -16,6 +16,7 @@
 	"devDependencies": {
 		"@types/matter-js": "^0.20.2",
 		"@types/node": "^24.10.1",
+		"@webgpu/types": "^0.1.44",
 		"prettier": "^3.6.2",
 		"sass": "^1.94.2",
 		"typescript": "^5.9.3",

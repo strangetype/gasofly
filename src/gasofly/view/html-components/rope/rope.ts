@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import ropeHtml from './rope.html?raw';
 import './rope.scss';
 
@@ -12,7 +12,7 @@ interface RopeData {
 	segments: RopeSegment[];
 }
 
-export const Rope = View(ropeHtml, (root, data?: RopeData) => {
+export const Rope = HTMLView(ropeHtml, (root, data?: RopeData) => {
 	const container = root.querySelector('.rope') as HTMLElement;
 
 	if (!data || !data.segments) {

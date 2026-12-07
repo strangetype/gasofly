@@ -1,10 +1,10 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import vectorControlHtml from './vector-control.html?raw';
 import './vector-control.scss';
 
 export { vectorControlHtml };
 
-export const VectorControl = View(
+export const VectorControl = HTMLView(
 	vectorControlHtml,
 	(root) => {
 		const control = root.querySelector('.vector-control') as HTMLElement;

@@ -37,7 +37,8 @@ src/
 │   ├── State.ts                  # жизненный цикл состояния: enter → live → exit
 │   ├── StateMachine.ts           # переходы между состояниями по exitCode
 │   ├── SystemsEngine.ts          # движок систем (hooks: start / cycle / end)
-│   ├── View.ts                   # фабрика компонентов (.mount / .append)
+│   ├── View.ts                   # View — абстрактная фабрика компонентов (.mount/.append),
+│   │                             #   HTMLView — производная реализация через innerHTML
 │   ├── types.ts                  # LABYRINTH_CELL_TYPE ('w'|'e'|'b'|'c')
 │   └── utils/                    # arrayUtils, checkCollision, geometryUtils, labyrinthUtils
 └── gasofly/                      # специфика игры
@@ -53,8 +54,10 @@ src/
     ├── types/types.ts
     └── view/                     # ОТРИСОВКА
         ├── gasoflyViewDC.ts      # DC для VIEW (создаёт createViewStateMachine)
-        ├── components/           # Ball, Cubes, Labyrinth, Marker, Rope, Screen,
-        │                         #   TapControl, Ui, VectorControl (+ html/scss/ts)
+        ├── html-components/      # HTML-компоненты: Ball, Cubes, Labyrinth, Marker, Rope,
+        │                         #   Screen, TapControl, Ui, VectorControl (+ html/scss/ts)
+        ├── webgpu-components/    # WebGPU-компоненты (рисуют в общий sceneRenderer)
+        ├── webgpu/               # библиотека WebGPU (webgpuViewCreator, WebGPURenderer, sceneRenderer)
         ├── services/animationTicker.ts   # requestAnimationFrame тикер
         └── states/               # VIEW: start / level
             ├── gasoflyViewStateMachine.ts
@@ -99,6 +102,15 @@ SystemsEngine(data, services); // hooks: 'start' | 'cycle' | 'end'
 - `createSystem(system)` — оборачивает функцию системы `(data, services) => void`;
 - `addSystem(hook, system)` — регистрирует систему в указанный hook;
 - `start()` / `update()` / `end()` — выполняют системы соответствующего hook.
+
+### View / HTMLView — фабрика компонентов
+
+`View<Component, Data, Host>(creator, build, unmount)` — базовая фабрика, абстрагированная
+от способа отрисовки. Способ задаётся через `creator` (тип `ViewCreator<Host>`) с методами
+`mount`/`append`, возвращающими `{ host, destroy }`. `HTMLView(html, build, unmount)` —
+производная реализация, создающая представление через `innerHTML`. Обе возвращают
+`{ mount, append }` → `{ unmount, ...component }`. WebGPU-компоненты (`webgpu-components/`)
+построены на базовом `View` со стратегией `webgpuViewCreator` (см. `view/webgpu/`).
 
 ### createState (в gasoflyDC / gasoflyViewDC)
 

@@ -1,8 +1,8 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import uiHtml from './ui.html?raw';
 import './ui.scss';
 
-export const Ui = View(
+export const Ui = HTMLView(
 	uiHtml,
 	(root) => {
 		const header = root.querySelector('.ui__header') as HTMLElement;
@@ -19,4 +19,3 @@ export const Ui = View(
 	},
 	() => {}
 );
-

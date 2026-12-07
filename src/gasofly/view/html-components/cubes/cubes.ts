@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import cubesHtml from './cubes.html?raw';
 import './cubes.scss';
 
@@ -14,7 +14,7 @@ interface CubesData {
 	cubes: CubeItem[];
 }
 
-export const Cubes = View<
+export const Cubes = HTMLView<
 	{
 		updateTransform: (
 			callback: (

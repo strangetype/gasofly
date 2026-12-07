@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import ballHtml from './ball.html?raw';
 import './ball.scss';
 
@@ -6,7 +6,7 @@ interface BallData {
 	radius: number;
 }
 
-export const Ball = View<
+export const Ball = HTMLView<
 	{
 		setPosition: (x: number, y: number, rotation: number) => void;
 	},

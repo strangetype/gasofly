@@ -1,4 +1,4 @@
-import { View } from '@/common/View';
+import { HTMLView } from '@/common/View';
 import markerHtml from './marker.html?raw';
 import './marker.scss';
 
@@ -7,7 +7,7 @@ interface MarkerData {
 	schemeSize: number;
 }
 
-export const Marker = View<
+export const Marker = HTMLView<
 	{
 		setPosition: (x: number, y: number) => void;
 	},

@@ -74,7 +74,7 @@ export const createStateMachine = gasoflyDC.create((entities) => {
 							});
 						});
 					},
-					exit: (data, exitCode) => {
+					exit: (_data, exitCode) => {
 						return new Promise((resolve) => {
 							sEngine.end();
 							resolve(exitCode);
