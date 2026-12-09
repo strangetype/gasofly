@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 interface CubeItem {
 	width: number;
@@ -25,7 +26,7 @@ export const Cubes = View<
 	},
 	CubesData,
 	WebGPUHost
->(webgpuViewCreator, (_canvas, data) => {
+>(createWebgpuViewCreator(sceneRenderer), (_canvas, data) => {
 	const cubes = data?.cubes ?? [];
 	return {
 		container: sceneRenderer.canvas,

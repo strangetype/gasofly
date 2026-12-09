@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS, sceneCamera } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 export const Screen = View<
 	{
@@ -13,18 +14,17 @@ export const Screen = View<
 	},
 	undefined,
 	WebGPUHost
->(webgpuViewCreator, (_canvas) => {
+>(createWebgpuViewCreator(sceneRenderer), (_canvas) => {
 	sceneRenderer.setBackground(COLORS.lightBlue);
 	return {
 		content: sceneRenderer.canvas,
 		camera: sceneRenderer.canvas,
 		ui: sceneRenderer.canvas,
 		setCameraPoint: (x, y) => {
-			sceneCamera.x = x;
-			sceneCamera.y = y;
+			sceneRenderer.setCameraPoint(x, y);
 		},
 		setCameraZoom: (zoom) => {
-			sceneCamera.zoom = zoom;
+			sceneRenderer.setCameraZoom(zoom);
 		},
 		updateCameraFrame: () => {
 			// Кадр камеры применяется при следующем flush (в buildVertices)

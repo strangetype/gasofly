@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 interface LabyrinthData {
 	labyrinth: number[][];
@@ -12,7 +13,7 @@ export const Labyrinth = View<
 	{ container: WebGPUHost; render: () => void },
 	LabyrinthData,
 	WebGPUHost
->(webgpuViewCreator, (_canvas, data) => {
+>(createWebgpuViewCreator(sceneRenderer), (_canvas, data) => {
 	const { labyrinth = [], wallSize = 128 } = data ?? {};
 	const render = () => {
 		for (let y = 0; y < labyrinth.length; y++) {

@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 interface BallData {
 	radius: number;
@@ -12,7 +13,7 @@ export const Ball = View<
 	},
 	BallData,
 	WebGPUHost
->(webgpuViewCreator, (_canvas, data) => {
+>(createWebgpuViewCreator(sceneRenderer), (_canvas, data) => {
 	const radius = data?.radius ?? 32;
 	return {
 		setPosition: (x, y) => {

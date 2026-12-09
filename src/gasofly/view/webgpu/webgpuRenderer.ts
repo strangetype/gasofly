@@ -1,29 +1,11 @@
 /**
- * Простой WebGPU-рендерер для отрисовки плоских фигур (прямоугольник, круг, линия).
- * Без бликов/градиентов — только заливка сплошным цветом.
+ * Универсальный WebGPU-рендерер для отрисовки плоских фигур
+ * (прямоугольник, круг, линия). Не привязан к конкретному проекту —
+ * содержит только общие инструменты отрисовки. Палитра цветов, камера
+ * и настройки сцены задаются на уровне проекта.
  */
 
 export type Color = { r: number; g: number; b: number; a: number };
-
-/** Палитра игры: максимально простые цвета. */
-export const COLORS = {
-	lightBlue: { r: 0.6, g: 0.85, b: 1, a: 1 }, // фон
-	green: { r: 0.1, g: 0.7, b: 0.2, a: 1 }, // шар
-	brown: { r: 0.55, g: 0.35, b: 0.2, a: 1 }, // стена
-	blue: { r: 0.2, g: 0.4, b: 0.9, a: 1 }, // куб
-	rope: { r: 0.6, g: 0.5, b: 0.4, a: 1 }, // верёвка
-	marker: { r: 0.2, g: 0.2, b: 0.2, a: 1 }, // маркер
-	header: { r: 0.2, g: 0.2, b: 0.2, a: 1 }, // панель UI
-	vectorControl: { r: 0.9, g: 0.9, b: 0.9, a: 0.5 }, // круг управления
-	vectorIndicator: { r: 0.9, g: 0.2, b: 0.2, a: 1 }, // индикатор вектора
-	tapControl: { r: 0.95, g: 0.6, b: 0.2, a: 1 }, // кнопка catch
-} as const;
-
-/**
- * Общее состояние камеры сцены — шарится между всеми WebGPU-рендерерами,
- * чтобы преобразование мировых координат в экранные было единым.
- */
-export const sceneCamera = { x: 0, y: 0, zoom: 1 };
 
 type Shape =
 	| {
@@ -90,8 +72,10 @@ export class WebGPURenderer {
 	private pipeline: GPURenderPipeline | null = null;
 	private initPromise: Promise<void> | null = null;
 	private pendingFlush = false;
-	private background: Color = COLORS.lightBlue;
+	private background: Color = { r: 0, g: 0, b: 0, a: 1 };
 	private shapes: Shape[] = [];
+	// Камера сцены: мировые координаты → экранные (трансформация при отрисовке)
+	private camera = { x: 0, y: 0, zoom: 1 };
 
 	constructor(host: HTMLElement) {
 		// Если передан не canvas — создаём собственный канвас и вкладываем в host
@@ -114,6 +98,17 @@ export class WebGPURenderer {
 	/** Очищает список фигур для следующего кадра. */
 	clear(): void {
 		this.shapes = [];
+	}
+
+	/** Устанавливает позицию камеры сцены (центр мира в экранных координатах). */
+	setCameraPoint(x: number, y: number): void {
+		this.camera.x = x;
+		this.camera.y = y;
+	}
+
+	/** Устанавливает зум камеры сцены. */
+	setCameraZoom(zoom: number): void {
+		this.camera.zoom = zoom;
 	}
 
 	drawRect(
@@ -197,8 +192,8 @@ export class WebGPURenderer {
 		const h = this.canvas.height;
 		const pushVertex = (x: number, y: number, color: Color, screen = false) => {
 			// Экранные фигуры (UI) не трансформируются камерой, мировые — трансформируются
-			const sx = screen ? x : (x - sceneCamera.x) * sceneCamera.zoom + w / 2;
-			const sy = screen ? y : (y - sceneCamera.y) * sceneCamera.zoom + h / 2;
+			const sx = screen ? x : (x - this.camera.x) * this.camera.zoom + w / 2;
+			const sy = screen ? y : (y - this.camera.y) * this.camera.zoom + h / 2;
 			// Перевод пиксельных координат канваса в NDC
 			const nx = (sx / w) * 2 - 1;
 			const ny = 1 - (sy / h) * 2;
@@ -306,11 +301,3 @@ export class WebGPURenderer {
 		this.shapes = [];
 	}
 }
-
-/**
- * Общий рендерер сцены — один канвас, куда рисуют все webgpu-компоненты.
- * Камера и фон сцены тоже общие.
- */
-export const sceneRenderer = new WebGPURenderer(document.createElement('canvas'));
-sceneRenderer.canvas.width = 800;
-sceneRenderer.canvas.height = 600;

@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 export const Ui = View<
 	{
@@ -12,7 +13,7 @@ export const Ui = View<
 	},
 	undefined,
 	WebGPUHost
->(webgpuViewCreator, () => {
+>(createWebgpuViewCreator(sceneRenderer), () => {
 	const w = sceneRenderer.canvas.width;
 	const render = () => {
 		// Верхняя панель (screen-space, без трансформации камеры)

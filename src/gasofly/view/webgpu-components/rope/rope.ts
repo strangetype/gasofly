@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 interface RopeSegment {
 	radius: number;
@@ -20,7 +21,7 @@ export const Rope = View<
 	},
 	RopeData,
 	WebGPUHost
->(webgpuViewCreator, (_canvas, data) => {
+>(createWebgpuViewCreator(sceneRenderer), (_canvas, data) => {
 	const segments = data?.segments ?? [];
 	return {
 		container: sceneRenderer.canvas,

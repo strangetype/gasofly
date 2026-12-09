@@ -1,13 +1,14 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 export const VectorControl = View<
 	{ vector: [number, number]; control: WebGPUHost; render: () => void },
 	undefined,
 	WebGPUHost
 >(
-	webgpuViewCreator,
+	createWebgpuViewCreator(sceneRenderer),
 	() => {
 		const canvas = sceneRenderer.canvas;
 		const vector: [number, number] = [0, 0];

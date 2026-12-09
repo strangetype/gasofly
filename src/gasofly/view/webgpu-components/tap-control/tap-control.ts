@@ -1,13 +1,14 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 export const TapControl = View<
 	{ control: WebGPUHost; tapped: boolean[]; render: () => void },
 	{ tapped: boolean[]; triggerKey?: string },
 	WebGPUHost
 >(
-	webgpuViewCreator,
+	createWebgpuViewCreator(sceneRenderer),
 	(_canvas, data) => {
 		const canvas = sceneRenderer.canvas;
 		const { tapped = [false], triggerKey = ' ' } = data ?? {};

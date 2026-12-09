@@ -1,6 +1,7 @@
 import { View } from '@/common/View';
-import { webgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
-import { sceneRenderer, COLORS } from '../../webgpu/webgpuRenderer';
+import { createWebgpuViewCreator, WebGPUHost } from '../../webgpu/webgpuViewCreator';
+import { sceneRenderer } from '../sceneRenderer';
+import { COLORS } from '../palette';
 
 interface MarkerData {
 	size: number;
@@ -8,7 +9,7 @@ interface MarkerData {
 }
 
 export const Marker = View<{ setPosition: (x: number, y: number) => void }, MarkerData, WebGPUHost>(
-	webgpuViewCreator,
+	createWebgpuViewCreator(sceneRenderer),
 	(_canvas, data) => {
 		const size = data?.size ?? 16;
 		return {
